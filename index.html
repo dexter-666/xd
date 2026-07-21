@@ -10,12 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style copy.css">
   <link rel="stylesheet" href="style.css">
-  <script>
-    // Si ya perdonó una vez, no se puede reiniciar
-    if (localStorage.getItem('perdonado_amiga') === 'true') {
-      window.location.replace('respuesta.html');
-    }
-  </script>
 </head>
 <body>
 
@@ -32,7 +26,7 @@
       </div>
 
       <div class="submit-container">
-        <button id="btnSi" class="btn-si" onclick="aceptarPerdon()">
+        <button id="btnSi" class="btn-si" onclick="location.href='respuesta.html'">
           ¡Sí, obvio! 🐱✨
         </button>
         <button id="btnNo" class="btn-no">
@@ -43,11 +37,6 @@
   </main>
 
   <script>
-    function aceptarPerdon() {
-      localStorage.setItem('perdonado_amiga', 'true');
-      window.location.href = 'respuesta.html';
-    }
-
     // 1. Generador de gatitos y destellos flotantes de fondo
     function createCatParticle() {
       const container = document.getElementById('heartsContainer');
@@ -70,7 +59,7 @@
 
     setInterval(createCatParticle, 350);
 
-    // 2. Lógica del Botón "No" que se corre
+    // 2. Lógica del Botón "No" que se corre (esquiva suave sin salirse de la pantalla)
     const btnNo = document.getElementById('btnNo');
     const btnSi = document.getElementById('btnSi');
     const subtitulo = document.getElementById('subtitulo');
@@ -90,29 +79,36 @@
       "¡Daleee, apretá que SÍ! 🐾✨"
     ];
 
+    let isDodging = false;
+
     function moverBotonNo(e) {
-      if (e) e.preventDefault();
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
 
-      // Dimensiones de la pantalla y del botón
-      const btnRect = btnNo.getBoundingClientRect();
-      const padding = 25;
-      
-      // Calcular nueva posición dentro de la ventana accesible
-      const maxW = window.innerWidth - btnRect.width - padding;
-      const maxH = window.innerHeight - btnRect.height - padding;
+      const btnWidth = btnNo.offsetWidth || 100;
+      const btnHeight = btnNo.offsetHeight || 50;
+      const padding = 30;
 
-      const randomX = Math.max(padding, Math.floor(Math.random() * maxW));
-      const randomY = Math.max(padding, Math.floor(Math.random() * maxH));
+      // Calcular posiciones seguras garantizando que jamás se salga de la pantalla
+      const maxW = Math.max(padding, window.innerWidth - btnWidth - padding);
+      const maxH = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+      const randomX = Math.floor(Math.random() * (maxW - padding)) + padding;
+      const randomY = Math.floor(Math.random() * (maxH - padding)) + padding;
 
       btnNo.style.position = 'fixed';
       btnNo.style.left = `${randomX}px`;
       btnNo.style.top = `${randomY}px`;
-      btnNo.style.zIndex = '999';
+      btnNo.style.zIndex = '9999';
 
-      // Incrementar tamaño del botón Sí
+      // Incrementar tamaño del botón Sí (máximo 2.2x)
       clickCount++;
-      siScale += 0.18;
-      btnSi.style.transform = `scale(${siScale})`;
+      if (siScale < 2.2) {
+        siScale += 0.16;
+        btnSi.style.transform = `scale(${siScale})`;
+      }
 
       // Cambiar frase persuasiva
       const fraseIndex = clickCount % frases.length;
@@ -120,8 +116,8 @@
       subtitulo.classList.add('pulse-text');
       setTimeout(() => subtitulo.classList.remove('pulse-text'), 300);
 
-      // Crear efecto mini explosión de gatitos cerca del botón
-      createMiniExplosion(randomX + btnRect.width / 2, randomY + btnRect.height / 2);
+      // Mini partículas de huellitas
+      createMiniExplosion(randomX + btnWidth / 2, randomY + btnHeight / 2);
     }
 
     function createMiniExplosion(x, y) {
@@ -138,10 +134,22 @@
       }
     }
 
-    // Eventos para desktop y móviles
+    // Detectar cuando el puntero del mouse o toque se acerca al botón No
+    document.addEventListener('mousemove', (e) => {
+      const rect = btnNo.getBoundingClientRect();
+      const distanceX = Math.abs(e.clientX - (rect.left + rect.width / 2));
+      const distanceY = Math.abs(e.clientY - (rect.top + rect.height / 2));
+
+      // Si el cursor está a menos de 70px del botón No, este esquiva
+      if (distanceX < 70 && distanceY < 70) {
+        moverBotonNo();
+      }
+    });
+
+    btnNo.addEventListener('mouseenter', moverBotonNo);
     btnNo.addEventListener('mouseover', moverBotonNo);
     btnNo.addEventListener('click', moverBotonNo);
-    btnNo.addEventListener('touchstart', moverBotonNo);
+    btnNo.addEventListener('touchstart', moverBotonNo, { passive: false });
   </script>
 </body>
 </html>
