@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Sabía que me perdonarías! 🐱✨</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style copy 2.css">
+</head>
+<body>
+
+  <!-- Contenedor de gatitos y destellos de celebración -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <main class="container">
+    <div class="formulario celebration-card">
+      <h1>¡Sabía que me perdonarías! <span class="cat-icon">🐱✨</span></h1>
+      <p class="subtitulo">¡Sos una amiga genial! Ten este gatito feliz 😸🐾</p>
+
+      <div class="img-container">
+        <img src="https://media1.tenor.com/m/3-4yTLEM2_QAAAAC/cute-cat.gif" alt="Gatito feliz" class="imagen-centrada">
+      </div>
+
+      <div class="submit-container">
+        <button class="btn-si" onclick="location.href='index.html'">
+          Volver a inicio 🐾
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Lluvia de gatitos y estrellas para la celebración
+    function createCelebrationParticle() {
+      const container = document.getElementById('heartsContainer');
+      const particle = document.createElement('div');
+      particle.classList.add('floating-heart');
+      
+      const particles = ['🐱', '🐾', '😺', '😸', '✨', '🌸', '😻', '🎉', '🍦'];
+      particle.innerText = particles[Math.floor(Math.random() * particles.length)];
+      
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+      particle.style.fontSize = (Math.random() * 1.8 + 1.2) + 'rem';
+      
+      container.appendChild(particle);
+      
+      setTimeout(() => {
+        particle.remove();
+      }, 5000);
+    }
+
+    setInterval(createCelebrationParticle, 180);
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Me perdonas, amiga? 🐱✨</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style copy.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Contenedor de gatitos y destellos flotantes de fondo -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <main class="container">
+    <div class="formulario">
+      <h1 id="titulo">¿Me perdonas? <span class="cat-icon">🐱✨</span></h1>
+      <p id="subtitulo" class="subtitulo">Prometo invitarte un heladito o unas papitas... 🍦🐱</p>
+
+      <div class="img-container">
+        <img src="perdon.webp" alt="Foto perdón gatito" class="imagen-centrada">
+      </div>
+
+      <div class="submit-container">
+        <button id="btnSi" class="btn-si" onclick="location.href='respuesta.html'">
+          ¡Sí, obvio! 🐱✨
+        </button>
+        <button id="btnNo" class="btn-no">
+          No 😿
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Generador de gatitos y destellos flotantes de fondo
+    function createCatParticle() {
+      const container = document.getElementById('heartsContainer');
+      const particle = document.createElement('div');
+      particle.classList.add('floating-heart');
+      
+      const catsList = ['🐱', '🐾', '😺', '😸', '✨', '🌸', '😻', '🐾'];
+      particle.innerText = catsList[Math.floor(Math.random() * catsList.length)];
+      
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      particle.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+      
+      container.appendChild(particle);
+      
+      setTimeout(() => {
+        particle.remove();
+      }, 6000);
+    }
+
+    setInterval(createCatParticle, 350);
+
+    // 2. Lógica del Botón "No" que se corre
+    const btnNo = document.getElementById('btnNo');
+    const btnSi = document.getElementById('btnSi');
+    const subtitulo = document.getElementById('subtitulo');
+
+    let clickCount = 0;
+    let siScale = 1;
+
+    const frases = [
+      "¿Segura, amiga? 😿",
+      "¡Piénsalo bien, no seas mala onda! 🐾",
+      "¡Porfis, decí que sí! 🐱✨",
+      "¡Mira esa carita de gatito! 😿",
+      "¡El No está totalmente bloqueado! 😸",
+      "¡Prometo invitarte unas papitas! 🍟🐾",
+      "¡Sos mi mejor amiga, no me dejes así! 😽",
+      "¡No te me escapes vos a mí! 🙈🐱",
+      "¡Daleee, apretá que SÍ! 🐾✨"
+    ];
+
+    function moverBotonNo(e) {
+      if (e) e.preventDefault();
+
+      // Dimensiones de la pantalla y del botón
+      const btnRect = btnNo.getBoundingClientRect();
+      const padding = 25;
+      
+      // Calcular nueva posición dentro de la ventana accesible
+      const maxW = window.innerWidth - btnRect.width - padding;
+      const maxH = window.innerHeight - btnRect.height - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxW));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxH));
+
+      btnNo.style.position = 'fixed';
+      btnNo.style.left = `${randomX}px`;
+      btnNo.style.top = `${randomY}px`;
+      btnNo.style.zIndex = '999';
+
+      // Incrementar tamaño del botón Sí
+      clickCount++;
+      siScale += 0.18;
+      btnSi.style.transform = `scale(${siScale})`;
+
+      // Cambiar frase persuasiva
+      const fraseIndex = clickCount % frases.length;
+      subtitulo.innerText = frases[fraseIndex];
+      subtitulo.classList.add('pulse-text');
+      setTimeout(() => subtitulo.classList.remove('pulse-text'), 300);
+
+      // Crear efecto mini explosión de gatitos cerca del botón
+      createMiniExplosion(randomX + btnRect.width / 2, randomY + btnRect.height / 2);
+    }
+
+    function createMiniExplosion(x, y) {
+      for (let i = 0; i < 4; i++) {
+        const p = document.createElement('span');
+        p.innerText = '🐾';
+        p.className = 'mini-particle';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.setProperty('--dx', (Math.random() - 0.5) * 100 + 'px');
+        p.style.setProperty('--dy', (Math.random() - 0.5) * 100 + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    // Eventos para desktop y móviles
+    btnNo.addEventListener('mouseover', moverBotonNo);
+    btnNo.addEventListener('click', moverBotonNo);
+    btnNo.addEventListener('touchstart', moverBotonNo);
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Por qué no me perdonas? 😿🐾</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style copy 3.css">
+</head>
+<body>
+
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <main class="container">
+    <div class="formulario">
+      <h1>¿Por qué no me perdonas? 😿🐾</h1>
+      <p class="subtitulo">Dale amiga, no te me enojes porfa... 👉👈</p>
+
+      <div class="img-container">
+        <img src="https://media.tenor.com/4M_9c_273YwAAAAi/stitch.gif" alt="Stitch triste" class="imagen-centrada">
+      </div>
+
+      <div class="submit-container">
+        <button class="btn-si" onclick="location.href='index.html'">
+          Intentar otra vez 🐱
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function createRainParticle() {
+      const container = document.getElementById('heartsContainer');
+      const particle = document.createElement('div');
+      particle.classList.add('floating-heart');
+      
+      const particles = ['💧', '🥺', '🐾', '🌧️', '😿'];
+      particle.innerText = particles[Math.floor(Math.random() * particles.length)];
+      
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      particle.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+      
+      container.appendChild(particle);
+      
+      setTimeout(() => {
+        particle.remove();
+      }, 6000);
+    }
+
+    setInterval(createRainParticle, 400);
+  </script>
+</body>
+</html>
