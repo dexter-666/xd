@@ -10,6 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style copy.css">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Si ya perdonó una vez, no se puede reiniciar
+    if (localStorage.getItem('perdonado_amiga') === 'true') {
+      window.location.replace('respuesta.html');
+    }
+  </script>
 </head>
 <body>
 
@@ -26,7 +32,7 @@
       </div>
 
       <div class="submit-container">
-        <button id="btnSi" class="btn-si" onclick="location.href='respuesta.html'">
+        <button id="btnSi" class="btn-si" onclick="aceptarPerdon()">
           ¡Sí, obvio! 🐱✨
         </button>
         <button id="btnNo" class="btn-no">
@@ -37,6 +43,11 @@
   </main>
 
   <script>
+    function aceptarPerdon() {
+      localStorage.setItem('perdonado_amiga', 'true');
+      window.location.href = 'respuesta.html';
+    }
+
     // 1. Generador de gatitos y destellos flotantes de fondo
     function createCatParticle() {
       const container = document.getElementById('heartsContainer');
